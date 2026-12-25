@@ -90,6 +90,9 @@ def frame(i,t):
  if i not in [10,11,17]:dot(p,white,'P',-29,18)
  info=[('P','The point we want to test'),('P','Same distance to all six faces'),('Glass sphere','Centered on P'),('A','On the straight edge'),('P  →  B  →  A','B is on the sphere'),('A moves','B follows the same direction'),('Straight edge','Curved line on the sphere'),('PB stays fixed','Only the direction changes'),('4 curves','One enclosed area'),('1 face','One sixth of the sphere'),('6 faces','Each covers the same area'),('6 × 1/6 = 1','Inside the cube'),('P','Outside the cube'),('Enter  →  Exit','Two points on one line'),('−1  +  1','Both map to the same point'),('− area  +  area','The signs are opposite'),('0','Outside the cube'),('1   Inside','0   Outside')][i]
  txt(773,313,info[0],head,orange if i in [3,6,13] else green);txt(773,380,info[1],label,white)
+ if i==17:
+  txt(775,464,'Try the 3D model',small,green)
+  txt(775,502,'heungson.github.io/engineering-visuals/',small,white)
  return im
 if __name__=='__main__':
  print(lengths,sum(lengths),flush=True)

@@ -1,0 +1,15 @@
+https://heungson.github.io/engineering-visuals/computational-geometry/winding-number.html
+Open the interactive 3D model and follow along at your own pace.
+
+How can a computer tell whether a point is inside a solid? Watch a straight cube edge trace a curve on a sphere. Then see why the 3D winding number is one inside this cube and zero outside.
+
+00:00 Is the point inside?
+00:30 Follow one straight edge
+01:22 Trace a complete face
+01:42 Combine six faces
+02:02 Move the point outside
+02:54 Compare the results
+
+Explore more engineering concepts at https://heungson.github.io/engineering-visuals/
+Research: https://igl.ethz.ch/projects/winding-number/
+English narration uses a synthetic voice.
