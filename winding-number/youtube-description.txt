@@ -1,17 +1,18 @@
 https://heungson.github.io/engineering-visuals/computational-geometry/winding-number.html
-Try the interactive 2D and 3D models while you watch.
+Try the interactive 2D and 3D models as you watch.
 
-What is a winding number? Follow the turn of a pointer around a square. Then see how the six faces of a cube cover a sphere and why the contributions cancel when the point is outside.
+How can a computer tell metal from empty space? To estimate the weight of a metal bracket, we need to leave out its holes. Watch a pointer trace a square, then see how the same idea works in three dimensions.
 
-00:00 What is a winding number?
-00:11 Follow a pointer around a square
-00:31 Move the point outside
-00:42 From a circle to a sphere
-01:23 Why a straight edge traces a curve
-02:35 Six faces cover one sphere
-02:55 Outside the cube
-03:26 Look through the near face
-04:08 Why the signed areas cancel
+00:00 How much does a bracket with holes weigh?
+00:33 Follow a pointer around a square
+00:53 Move the point outside
+01:04 From a circle to a sphere
+01:45 Why a straight edge traces a curve
+02:57 Six faces cover one sphere
+03:17 Outside the cube
+03:48 Look through the near face
+04:30 Why the two sides cancel
+04:41 Back to the bracket
 
 Research: https://igl.ethz.ch/projects/winding-number/
-English AI narration and captions.
+AI narration in English. Optional English captions.

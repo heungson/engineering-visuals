@@ -1,0 +1,33 @@
+Imagine a metal bracket with two holes.
+If we want to know how much it weighs, we have to leave out the holes.
+One way to estimate its weight is to check lots of little points.
+Is this point in the metal, or in empty space?
+One way to tell is to count how many times the outline goes around the point.
+We call that count the winding number.
+Let's start with a flat square. Pin one end of a pointer at P. Follow the edge with the other end.
+As we go around the square, the pointer makes one full turn. That's a winding number of one.
+Now put P outside. The pointer swings one way, then back again. The turns cancel. We get zero.
+In two dimensions, we measured a turn around a circle. In three dimensions, we'll measure an area on a sphere.
+How can a computer tell if a point is inside a solid? Let's start with a cube.
+The point we want to test is P. For now, put it exactly at the center.
+Imagine a small glass sphere around P. We'll use its surface to keep track of directions.
+Pick one straight edge of the cube. Put an orange dot on that edge.
+Draw a line from P to the orange dot. Mark where it crosses the glass in green.
+Watch the orange dot move. The green dot stays on the same line, always the same distance from P.
+Look straight at the face. The orange dot follows a straight edge. The green dot follows a curve.
+Why does it bend? Every green point must stay on the round surface of the glass.
+Now follow the other three edges. See the area enclosed by those four curves on the glass?
+Every point on this square face has a corresponding point in the green area.
+The cube has six equal faces. From the center, each covers an equal share of the sphere.
+So the winding number at P is one.
+Now move P outside the cube. Keep the little sphere centered on P.
+Look along one line from P. It enters the near face, then exits the far face.
+Both crossings line up with the same spot on the glass. We count an entry as negative, and an exit as positive.
+Look through the cube from P. The orange square is the near face. Let's lift it away.
+The back face fills the middle. The four side faces fill the border. Together, they fill exactly the same square.
+Pick any spot in that square. The line enters through orange, and leaves through just one of the five faces behind it.
+The near face and the other five faces cover the same area on the glass, with opposite signs.
+The two contributions cancel. Directions that miss the cube add nothing. The winding number is zero.
+Now, back to our bracket. This point is in the metal.
+Here in the hole, the two turns go in opposite directions. They cancel.
+So we count the metal, and leave the hole out of our estimate.

@@ -6,9 +6,10 @@
 </style>
 <main><header><a href="../index.html">Engineering Visualized Lab</a><a href="index.html">Computational Geometry</a></header>
 <section><small>POINT-IN-SOLID TESTS</small><h1>What is a <em>winding number?</em></h1>
+<p>How much does a metal bracket with two holes weigh? To estimate its weight, a computer can check points across the part. For each point, it needs to answer one question. <em>Is this metal or empty space?</em></p>
 <p>In 2D, the winding number counts how many times a closed path goes around a point, including the direction of each turn. In 3D, we measure how a closed surface surrounds the point.</p>
-<video controls playsinline preload="metadata" poster="../winding-number/cover.jpg?v=optional" src="../winding-number/winding.mp4?v=optional"><track kind="captions" srclang="en" label="English" src="../transcripts/winding.vtt"></video>
-<footer><span>04:31 · AI narration and optional English captions</span><a href="../winding-number/script.txt">Read the transcript</a></footer></section>
+<video controls playsinline preload="metadata" poster="../winding-number/cover.jpg?v=optional" src="../winding-number/winding.mp4?v=bracket501"><track kind="captions" srclang="en" label="English" src="../transcripts/winding.vtt?v=bracket501"></video>
+<footer><span>05:01 · AI narration and optional English captions</span><a href="https://youtu.be/6IOgthzRRjU">Watch on YouTube ↗</a><a href="../winding-number/transcript.txt">Read the transcript</a></footer></section>
 <section><small>01 / TWO DIMENSIONS</small><h2>Follow a pointer around a square</h2>
 <p>Keep P fixed. Move the other end of the pointer around the square. Divide the net turn by 360°. Counterclockwise turns count as positive. Clockwise turns count as negative.</p>
 <iframe title="Compare a point inside and outside a square" src="../winding-number/planar.html"></iframe>
@@ -28,7 +29,8 @@
 <p>The back face fills the center. The four side faces fill the border. The marked direction enters the near face and exits the right face.</p><p>Both crossings map to the same spot on the sphere. One contributes −1 and the other contributes +1. Directions that miss the cube contribute zero.</p>
 <em>Net coverage = 0</em></div></div>
 <details><summary>How does the 3D calculation work?</summary><p>For a closed surface with outward-facing normals, add the signed solid angles of all faces as seen from P. Divide by 4π, the area of a unit sphere. This example gives 1 inside and 0 outside. A point on the surface needs a separate boundary test.</p></details>
-<a href="https://igl.ethz.ch/projects/winding-number/">Research by Jacobson and colleagues ↗</a></section></main>
+<a href="https://igl.ethz.ch/projects/winding-number/">Research by Jacobson and colleagues ↗</a></section>
+<section><small>BACK TO THE BRACKET</small><h2>Why the holes count as zero</h2><p>Trace the outside edge counterclockwise and each hole clockwise. For a point in the metal, only the outside edge goes around it. That gives <em>one turn</em>.</p><p>For a point in a hole, the outside edge adds one turn and the edge of that hole takes one away. The total is <em>zero</em>. The computer can skip that point when it estimates how much metal the bracket contains.</p></section></main>
 <script>
 const reveal=document.querySelector('#reveal');reveal.oninput=()=>{let h=320*(1-reveal.value/100);document.querySelector('#near').setAttribute('height',h);document.querySelector('#readout').textContent=h>155?'The dot marks an entry on the near face.':'The same dot marks an exit on the right face.'}
 </script></html>
