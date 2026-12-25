@@ -138,8 +138,6 @@ def frame(j,t):
   for n,v in enumerate(textwrap.wrap(info[1],28)):text(710,394+n*40,v,font(30),white)
  d.line((54,581,1226,581),'#25353b',2)
  d.line((54,581,54+1172*(sum(sizes[:j])+t*sizes[j])/sum(sizes),581),green,3)
- rows=textwrap.wrap(script[j],78)
- for n,v in enumerate(rows):text(640,646+(n-(len(rows)-1)/2)*37,v,cap,white,'mm')
  return im
 def stamp(t):return '00:%02d:%02d,%03d'%(int(t//60),int(t%60),round(t%1*1000))
 if __name__=='__main__':
@@ -148,6 +146,7 @@ if __name__=='__main__':
   sec=sum(sizes[:j]);subs.append(f'{j+1}\n{stamp(sec+.1)} --> {stamp(sec+n-.1)}\n'+textwrap.fill(script[j],52))
  Path('../transcripts').mkdir(exist_ok=True)
  Path('../transcripts/winding.srt').write_text('\n\n'.join(subs),encoding='utf8')
+ Path('../transcripts/winding.vtt').write_text('WEBVTT\n\n'+'\n\n'.join(row.replace(',', '.', 2) for row in subs),encoding='utf8')
  cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r',str(F),'-i','-','-an','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart','silent.mp4']
  proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
  for j,n in enumerate(sizes):

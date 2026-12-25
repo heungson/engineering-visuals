@@ -21,4 +21,4 @@ python -m pip install numpy pillow imageio-ffmpeg
 python render.py
 ~~~
 
-The animation output is silent.mp4 with embedded English text and no audio. The separate SRT file contains the same text. The published winding.mp4 adds separately produced AI narration.
+The animation output is silent.mp4 with diagram labels and no audio. The SRT and WebVTT files provide optional captions. The published winding.mp4 adds separately produced AI narration.
