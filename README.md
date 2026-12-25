@@ -6,7 +6,7 @@ Short, interactive explanations of engineering concepts.
 
 Open [the 2D model](winding-number/planar.html) to trace a square. Open [the 3D model](winding-number/index.html) in a browser. Drag to rotate the cube. Select Play to trace a straight edge on a sphere.
 
-[English transcript](winding-number/script.txt) · [Captions](winding-number/winding.srt) · [Renderer](winding-number/render.py)
+[English transcript](winding-number/script.txt) · [Captions](transcripts/winding.srt) · [Renderer](winding-number/render.py)
 
 The example uses an outward-oriented cube. A point on its surface needs a separate boundary test. The equal sixths apply only at the center. The model explains the geometry of a winding number. It does not implement a general solid classifier.
 
