@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Visuals | 3D winding number</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091929;color:#eff7fc;font:18px/1.55 system-ui}main{max-width:1130px;margin:auto;padding:28px 5vw}header,footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:600}header{border-bottom:1px solid #315064;padding-bottom:20px}span,a{color:#56e4c2}h1{font-size:clamp(34px,5vw,67px);line-height:1.08;letter-spacing:-.04em;margin:14px 0 22px}p{color:#bfd3e0;max-width:660px}section{margin:46px 0 28px}small{color:#ffb78c;letter-spacing:.1em}video{width:100%;aspect-ratio:16/9;border:1px solid #35546d;border-radius:16px;background:#091929}a{text-underline-offset:4px}.button{display:inline-block;font-weight:650;color:#06283a;background:#56e4c2;padding:12px 20px;border-radius:8px;text-decoration:none}footer{font-size:15px;padding:24px 0}summary{cursor:pointer}details{padding:20px 0;border-bottom:1px solid #315064}
+</style>
+<main><header><a href="../index.html">Engineering Visuals</a><a href="index.html">Computational Geometry</a></header>
+<section><small>POINT-IN-SOLID TESTS  /  3D WINDING NUMBER</small><h1>Is a point inside a solid?</h1>
+<p>Keep the test point P fixed. Move a second point along a cube edge and watch it trace a curve on a sphere centered at P.</p>
+<a class="button" href="../winding-number/index.html">Rotate the 3D model ↗</a></section>
+<video controls playsinline preload="metadata" aria-label="3D winding number, narrated in English with visible captions" poster="../winding-number/cover.jpg" src="../winding-number/winding.mp4"></video>
+<footer><span>03:06 · English · Synthetic narration</span><a href="../winding-number/script.txt">Read the transcript</a></footer>
+<details><summary>Why does each face cover one sixth?</summary><p>At the center of a cube, all six faces look equally large. Together they cover every direction once. Move away from the center and their shares change. The total stays one while you remain inside.</p></details>
+<details><summary>What happens on the surface?</summary><p>A point exactly on a face, edge or corner needs a separate boundary test. This example shows points strictly inside and outside.</p></details>
+<footer><a href="https://igl.ethz.ch/projects/winding-number/">Research by Jacobson and colleagues ↗</a></footer></main></html>
