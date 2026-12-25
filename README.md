@@ -2,9 +2,9 @@
 
 Short, interactive explanations of engineering concepts.
 
-## 01 · Is a point inside a solid?
+## 01 · What is a winding number?
 
-Open [the 3D model](winding-number/index.html) in a browser. Drag to rotate the cube. Select Play to trace a straight edge on a sphere.
+Open [the 2D model](winding-number/planar.html) to trace a square. Open [the 3D model](winding-number/index.html) in a browser. Drag to rotate the cube. Select Play to trace a straight edge on a sphere.
 
 [English transcript](winding-number/script.txt) · [Captions](winding-number/winding.srt) · [Renderer](winding-number/render.py)
 
@@ -21,4 +21,4 @@ python -m pip install numpy pillow imageio-ffmpeg
 python render.py
 ~~~
 
-The output is winding.mp4 with embedded English text and no audio. The separate SRT file contains the same text.
+The animation output is silent.mp4 with embedded English text and no audio. The separate SRT file contains the same text. The published winding.mp4 adds separately produced AI narration.

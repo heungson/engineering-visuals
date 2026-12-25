@@ -1,15 +1,17 @@
 https://heungson.github.io/engineering-visuals/computational-geometry/winding-number.html
-Open the interactive 3D model and follow along at your own pace.
+Try the interactive 2D and 3D models while you watch.
 
-How can a computer tell whether a point is inside a solid? Watch a straight cube edge trace a curve on a sphere. Then see why the 3D winding number is one inside this cube and zero outside.
+What is a winding number? Follow the turn of a pointer around a square. Then see how the six faces of a cube cover a sphere and why the contributions cancel when the point is outside.
 
-00:00 Is the point inside?
-00:30 Follow one straight edge
-01:22 Trace a complete face
-01:42 Combine six faces
-02:02 Move the point outside
-02:54 Compare the results
+00:00 What is a winding number?
+00:11 Follow a pointer around a square
+00:31 Move the point outside
+00:42 From a circle to a sphere
+01:23 Why a straight edge traces a curve
+02:35 Six faces cover one sphere
+02:55 Outside the cube
+03:26 Look through the near face
+04:08 Why the signed areas cancel
 
-Explore more engineering concepts at https://heungson.github.io/engineering-visuals/
 Research: https://igl.ethz.ch/projects/winding-number/
-English captions.
+English AI narration and captions.

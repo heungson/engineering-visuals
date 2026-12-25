@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winding number in 2D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#143148;font:17px system-ui}main{max-width:940px;margin:auto;padding:18px}canvas{width:100%;display:block}nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}button{font:inherit;background:white;color:inherit;border:1px solid #8da2b2;border-radius:8px;padding:10px 12px;cursor:pointer}button[aria-pressed=true],#play{color:white;background:#15344d}input{flex:1;min-width:95px;accent-color:#007a70}output{font-weight:bold;color:#006c61;margin-left:auto}p{min-height:3em;margin:12px 0 0}
+body,section{background:black;color:#f4f7fb}section,footer{border-color:#304053}strong{color:#47e2bd}b{color:#ff995e}output{color:#47e2bd}button[aria-pressed=true],#play{background:#47e2bd;color:#071218}button{background:#101820;color:white;border-color:#466071}</style>
+<main><nav><button id="inside" aria-pressed="true">P inside</button><button id="outside" aria-pressed="false">P outside</button><output></output></nav>
+<canvas aria-label="Pointer from P to a moving point on the square"></canvas>
+<footer><button id="play">Play</button><input type="range" min="0" max="1000" value="300" aria-label="Progress around the square"><button id="restart">Restart</button></footer>
+<p></p></main>
+<script>
+const el=id=>document.getElementById(id),c=document.querySelector('canvas'),g=c.getContext('2d'),range=document.querySelector('input'),play=el('play')
+let out=false,run=0
+function draw(){
+ let w=c.clientWidth,h=Math.min(390,w*.82),d=devicePixelRatio,s=h*.32,x=w/2+(out?s*.54:0),y=h/2,p=out?x-s*1.94:x
+ c.style.height=h+'px';c.width=w*d;c.height=h*d;g.scale(d,d)
+ let corners=[[-1,-1],[-1,1],[1,1],[1,-1],[-1,-1]],t=range.value/250,k=Math.min(3,Math.floor(t)),u=t-k
+ let [a,b]=corners[k].map((n,i)=>n+(corners[k+1][i]-n)*u)
+ let X=x+a*s,Y=y+b*s,start=Math.atan2(-s,x-s-p),end=Math.atan2(Y-y,X-p)
+ let angle=start-end;if(!out&&angle<0)angle+=2*Math.PI;if(!out&&t===4)angle=2*Math.PI
+ const teal='#47e2bd',navy='#ecf4fa',rust='#ff995e'
+ g.fillStyle='#071218';g.fillRect(x-s,y-s,2*s,2*s);g.strokeStyle=navy;g.lineWidth=2;g.strokeRect(x-s,y-s,2*s,2*s)
+ g.strokeStyle=rust;g.lineWidth=5;g.beginPath();for(let j=0;j<=k;j++)g.lineTo(x+corners[j][0]*s,y+corners[j][1]*s);g.lineTo(X,Y);g.stroke()
+ function arc(r,L,R,col,width){g.beginPath();g.arc(p,y,s*r,L,R,R<L);g.strokeStyle=col;g.lineWidth=width;g.stroke()}
+ arc(.61,0,2*Math.PI,'#b9d0db',1.5)
+ arc(.61,start,start-angle,teal,5)
+ if(out&&t>1)arc(.51,-start,end,rust,3)
+ g.strokeStyle=navy;g.lineWidth=2.5;g.beginPath();g.moveTo(p,y);g.lineTo(X,Y);g.stroke()
+ for(let [i,j,color] of [[p,y,navy],[X,Y,rust],[p+s*.61*Math.cos(end),y+s*.61*Math.sin(end),teal]]){g.fillStyle=color;g.beginPath();g.arc(i,j,5,0,2*Math.PI);g.fill()}
+ g.fillStyle=navy;g.font='bold 17px system-ui';g.fillText('P',p-18,y-7)
+ document.querySelector('output').textContent='Net turn '+Math.round(angle*180/Math.PI)+'°'
+ document.querySelector('p').textContent=out?'The pointer swings down and back up. After one trip around the square, the net turn is 0°.':'The pointer turns counterclockwise. After one trip around the square, the net turn is 360°.'
+}
+function stop(){cancelAnimationFrame(run);run=0;play.textContent='Play'}
+function start(){if(run)return stop();if(range.value==1000)range.value=0;let begin=performance.now()-range.value*10;play.textContent='Pause';function tick(now){range.value=(now-begin)/10;draw();if(range.value<1000)run=requestAnimationFrame(tick);else stop()}run=requestAnimationFrame(tick)}
+for(let id of ['inside','outside'])el(id).onclick=()=>{stop();out=id==='outside';for(let name of ['inside','outside'])el(name).setAttribute('aria-pressed',id===name);range.value=0;start()}
+el('restart').onclick=()=>{stop();range.value=0;start()};range.oninput=()=>{stop();draw()};play.onclick=start;window.onresize=draw;draw()
+</script></html>

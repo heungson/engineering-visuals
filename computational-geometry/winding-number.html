@@ -1,15 +1,34 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engineering Visuals | 3D winding number</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is a winding number? | Engineering Visualized Lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#091929;color:#eff7fc;font:18px/1.55 system-ui}main{max-width:1130px;margin:auto;padding:28px 5vw}header,footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:600}header{border-bottom:1px solid #315064;padding-bottom:20px}span,a{color:#56e4c2}h1{font-size:clamp(34px,5vw,67px);line-height:1.08;letter-spacing:-.04em;margin:14px 0 22px}p{color:#bfd3e0;max-width:660px}section{margin:46px 0 28px}small{color:#ffb78c;letter-spacing:.1em}video{width:100%;aspect-ratio:16/9;border:1px solid #35546d;border-radius:16px;background:#091929}a{text-underline-offset:4px}.button{display:inline-block;font-weight:650;color:#06283a;background:#56e4c2;padding:12px 20px;border-radius:8px;text-decoration:none}footer{font-size:15px;padding:24px 0}summary{cursor:pointer}details{padding:20px 0;border-bottom:1px solid #315064}
+*{box-sizing:border-box}body{margin:0;background:black;color:#f5f8fa;font:18px/1.6 system-ui}main{max-width:1000px;margin:auto;padding:32px 5vw 80px}header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid #364044;padding-bottom:22px}a,em{color:#47e2bd;font-style:normal}small{color:#ffad79;letter-spacing:.1em}h1,h2{line-height:1.12;letter-spacing:-.03em;margin:16px 0}h1{font-size:clamp(40px,6vw,72px)}h2{font-size:clamp(27px,4vw,42px)}p{max-width:720px;color:#c1d0d8}section{margin-top:58px}video,iframe{width:100%;border:1px solid #334147;border-radius:15px}video{aspect-ratio:16/9}iframe{height:600px;background:white}footer{font-size:15px;color:#acbdc7}.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px}svg{width:100%}input{width:100%;accent-color:#47e2bd}#readout{color:#ffad79}details{margin:28px 0}summary{cursor:pointer}@media(max-width:680px){.pair{grid-template-columns:1fr}iframe{height:560px}}
 </style>
-<main><header><a href="../index.html">Engineering Visuals</a><a href="index.html">Computational Geometry</a></header>
-<section><small>POINT-IN-SOLID TESTS  /  3D WINDING NUMBER</small><h1>Is a point inside a solid?</h1>
-<p>Keep the test point P fixed. Move a second point along a cube edge and watch it trace a curve on a sphere centered at P.</p>
-<a class="button" href="../winding-number/index.html">Rotate the 3D model ↗</a></section>
-<video controls playsinline preload="metadata" aria-label="3D winding number, with English captions" poster="../winding-number/cover.jpg" src="../winding-number/winding.mp4?v=captioned"></video>
-<footer><span>03:06 · English captions · Silent</span><a href="../winding-number/script.txt">Read the transcript</a></footer>
-<details><summary>Why does each face cover one sixth?</summary><p>At the center of a cube, all six faces look equally large. Together they cover every direction once. Move away from the center and their shares change. The total stays one while you remain inside.</p></details>
-<details><summary>What happens on the surface?</summary><p>A point exactly on a face, edge or corner needs a separate boundary test. This example shows points strictly inside and outside.</p></details>
-<footer><a href="https://igl.ethz.ch/projects/winding-number/">Research by Jacobson and colleagues ↗</a></footer></main></html>
+<main><header><a href="../index.html">Engineering Visualized Lab</a><a href="index.html">Computational Geometry</a></header>
+<section><small>POINT-IN-SOLID TESTS</small><h1>What is a <em>winding number?</em></h1>
+<p>In 2D, the winding number counts how many times a closed path goes around a point, including the direction of each turn. In 3D, we measure how a closed surface surrounds the point.</p>
+<video controls playsinline preload="metadata" poster="../winding-number/cover.jpg" src="../winding-number/winding.mp4?v=2d3d"></video>
+<footer><span>04:31 · English captions and AI narration</span><a href="../winding-number/script.txt">Read the transcript</a></footer></section>
+<section><small>01 / TWO DIMENSIONS</small><h2>Follow a pointer around a square</h2>
+<p>Keep P fixed. Move the other end of the pointer around the square. Divide the net turn by 360°. Counterclockwise turns count as positive. Clockwise turns count as negative.</p>
+<iframe title="Compare a point inside and outside a square" src="../winding-number/planar.html"></iframe>
+<a href="../winding-number/planar.html">Open the 2D model ↗</a></section>
+<section><small>02 / THREE DIMENSIONS</small><h2>From a circle to a sphere</h2>
+<p>The green dot stays on the sphere. Watch it trace the image of one straight edge. Then select <em>One face</em> and <em>Six faces</em>. At the center of the cube, each face covers one sixth of the sphere.</p>
+<iframe title="Map cube edges onto a sphere" src="../winding-number/index.html"></iframe>
+<a href="../winding-number/index.html">Open the 3D model ↗</a></section>
+<section><small>03 / OUTSIDE THE CUBE</small><h2>Why do the faces cancel?</h2>
+<p>Look straight at the cube from P. Imagine that the cube is transparent. Each spot in the orange square represents one direction from P. Slide the orange face away to see where those same directions leave the cube.</p>
+<div class="pair"><div><svg viewBox="0 0 360 360" role="img" aria-label="View from P through the front of a transparent cube">
+<g stroke="#000" stroke-width="2"><path d="M20 20H340L260 100H100Z" fill="#196d6b"/><path d="M340 20V340L260 260V100Z" fill="#219983"/><path d="M340 340H20L100 260H260Z" fill="#105653"/><path d="M20 340V20L100 100V260Z" fill="#157d75"/><rect x="100" y="100" width="160" height="160" fill="#47e2bd"/></g>
+<text x="180" y="186" text-anchor="middle" font-size="18">Back face</text><rect id="near" x="20" y="20" width="320" height="320" fill="#f68b4f"/>
+<circle cx="298" cy="175" r="10" fill="none" stroke="white" stroke-width="3"/><circle cx="298" cy="175" r="4"/></svg>
+<label>Reveal the five exit faces<input id="reveal" type="range" min="0" max="100" value="0"></label></div>
+<div><b id="readout">The dot marks an entry on the near face.</b>
+<p>The back face fills the center. The four side faces fill the border. The marked direction enters the near face and exits the right face.</p><p>Both crossings map to the same spot on the sphere. One contributes −1 and the other contributes +1. Directions that miss the cube contribute zero.</p>
+<em>Net coverage = 0</em></div></div>
+<details><summary>How does the 3D calculation work?</summary><p>For a closed surface with outward-facing normals, add the signed solid angles of all faces as seen from P. Divide by 4π, the area of a unit sphere. This example gives 1 inside and 0 outside. A point on the surface needs a separate boundary test.</p></details>
+<a href="https://igl.ethz.ch/projects/winding-number/">Research by Jacobson and colleagues ↗</a></section></main>
+<script>
+const reveal=document.querySelector('#reveal');reveal.oninput=()=>{let h=320*(1-reveal.value/100);document.querySelector('#near').setAttribute('height',h);document.querySelector('#readout').textContent=h>155?'The dot marks an entry on the near face.':'The same dot marks an exit on the right face.'}
+</script></html>
