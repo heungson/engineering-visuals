@@ -1,0 +1,91 @@
+1
+00:00:00,300 --> 00:00:09,800
+How can a computer tell if a point is inside a
+solid? Let's start with a cube.
+
+2
+00:00:10,300 --> 00:00:19,800
+The point we want to test is P. For now, put it
+exactly at the center.
+
+3
+00:00:20,300 --> 00:00:29,800
+Imagine a small glass sphere around P. We'll use its
+surface to keep track of directions.
+
+4
+00:00:30,300 --> 00:00:39,800
+Pick one straight edge of the cube. Put an orange
+dot on that edge.
+
+5
+00:00:40,300 --> 00:00:49,800
+Draw a line from P to the orange dot. Mark where it
+crosses the glass in green.
+
+6
+00:00:50,300 --> 00:01:00,800
+Watch the orange dot move. The green dot stays on
+the same line, always the same distance from P.
+
+7
+00:01:01,300 --> 00:01:11,800
+Look straight at the face. The orange dot follows a
+straight edge. The green dot follows a curve.
+
+8
+00:01:12,300 --> 00:01:21,800
+Why does it bend? Every green point must stay on the
+round surface of the glass.
+
+9
+00:01:22,300 --> 00:01:31,800
+Now follow the other three edges. The four curves
+enclose an area on the sphere.
+
+10
+00:01:32,300 --> 00:01:41,800
+Every point on this square face has a corresponding
+point in the green area.
+
+11
+00:01:42,300 --> 00:01:51,800
+The cube has six equal faces. From the center, each
+covers an equal share of the sphere.
+
+12
+00:01:52,300 --> 00:02:01,800
+Together they cover the entire sphere once. So the
+winding number at P is one.
+
+13
+00:02:02,300 --> 00:02:11,800
+Now move P outside the cube. Keep the little sphere
+centered on P.
+
+14
+00:02:12,300 --> 00:02:21,800
+Look along one line from P. It enters the near face,
+then exits the far face.
+
+15
+00:02:22,300 --> 00:02:32,800
+Both crossings line up with the same spot on the
+glass. We count an entry as negative, and an exit as
+positive.
+
+16
+00:02:33,300 --> 00:02:42,800
+The near face and the other five faces cover the
+same area on the glass, with opposite signs.
+
+17
+00:02:43,300 --> 00:02:53,800
+The two contributions cancel. Directions that miss
+the cube add nothing. The winding number is zero.
+
+18
+00:02:54,300 --> 00:03:05,800
+That's the idea behind the three dimensional winding
+number. One full covering means inside. Zero means
+outside.

@@ -1,0 +1,18 @@
+How can a computer tell if a point is inside a solid? Let's start with a cube.
+The point we want to test is P. For now, put it exactly at the center.
+Imagine a small glass sphere around P. We'll use its surface to keep track of directions.
+Pick one straight edge of the cube. Put an orange dot on that edge.
+Draw a line from P to the orange dot. Mark where it crosses the glass in green.
+Watch the orange dot move. The green dot stays on the same line, always the same distance from P.
+Look straight at the face. The orange dot follows a straight edge. The green dot follows a curve.
+Why does it bend? Every green point must stay on the round surface of the glass.
+Now follow the other three edges. The four curves enclose an area on the sphere.
+Every point on this square face has a corresponding point in the green area.
+The cube has six equal faces. From the center, each covers an equal share of the sphere.
+Together they cover the entire sphere once. So the winding number at P is one.
+Now move P outside the cube. Keep the little sphere centered on P.
+Look along one line from P. It enters the near face, then exits the far face.
+Both crossings line up with the same spot on the glass. We count an entry as negative, and an exit as positive.
+The near face and the other five faces cover the same area on the glass, with opposite signs.
+The two contributions cancel. Directions that miss the cube add nothing. The winding number is zero.
+That's the idea behind the three dimensional winding number. One full covering means inside. Zero means outside.

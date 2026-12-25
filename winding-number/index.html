@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From a cube to a sphere | 3D lab</title>
+<style>
+body{margin:0;background:#f3f7fa;color:#16334c;font:17px system-ui}main{max-width:1080px;margin:3vh auto;padding:0 16px}h1{font-size:clamp(24px,4vw,36px);margin:12px 0}section{background:white;border:1px solid #d1dee8;border-radius:18px;overflow:hidden}canvas{width:100%;height:clamp(320px,57vh,720px);display:block;touch-action:none;cursor:grab}nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px}button{font:inherit;background:white;border:1px solid #bccdd9;border-radius:9px;padding:9px 14px;color:inherit;cursor:pointer}button[aria-pressed=true],#play{background:#16334c;color:white}input{accent-color:#007e78;flex:1;min-width:100px}footer{border-top:1px solid #dde8ef}p{line-height:1.5;margin:8px 0 16px}small{margin-left:auto}b{color:#b9470c}strong{color:#007970}
+</style>
+<main>
+<h1>Why does a straight edge make a curve?</h1>
+<p id="note" aria-live="polite"></p>
+<section>
+<nav><button>1 · One edge</button><button>2 · One face</button><button>3 · Six faces</button><small>Drag to rotate · Scroll to zoom</small></nav>
+<canvas aria-label="Rotatable 3D cube and sphere with a common center P"></canvas>
+<footer><button id="play">Play</button><input type="range" min="0" max="1000" value="560" aria-label="Position along the straight edge"><button id="front">Front view</button><button id="reset">Reset view</button></footer>
+</section>
+</main>
+<script>
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),slider=document.querySelector('input'),buttons=[...document.querySelectorAll('nav button')],play=document.querySelector('#play')
+const sin=Math.sin,cos=Math.cos,origin=[0,0,0],ink='#16334c',green='#008476',orange='#d65613'
+let yaw=.69,pitch=.34,zoom=1,stage=0,anim=0,drag=null
+function rotate([x,y,z]){
+ const u=x*cos(yaw)+z*sin(yaw),v=z*cos(yaw)-x*sin(yaw)
+ return [u,y*cos(pitch)-v*sin(pitch),v*cos(pitch)+y*sin(pitch)]
+}
+// Every point of the cube edge maps to the same direction at radius 0.76.
+function sphere(v){return v.map(x=>.76*x/Math.hypot(...v))}
+function face(i,u,v){return [[u,v,1],[1,v,u],[u,1,v],[u,v,-1],[-1,v,u],[u,-1,v]][i]}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio,s=Math.min(w,h)*.285*zoom
+ canvas.width=w*d;canvas.height=h*d;g.setTransform(d,0,0,d,w*d/2,h*d/2)
+ function xy(v){let [x,y]=rotate(v);return [s*x,-s*y]}
+ function line(points,color,width=1,fill=null){
+ g.beginPath();points.forEach((p,i)=>g[i?'lineTo':'moveTo'](...xy(p)));g.strokeStyle=color;g.lineWidth=width;if(fill){g.fillStyle=fill;g.fill()}g.stroke()}
+ function mark(p,c,r,label){let [x,y]=xy(p);g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();g.strokeStyle='white';g.lineWidth=1.5;g.stroke();g.font='bold 16px system-ui';g.fillText(label,x+10,y+17)}
+ let square=[[-1,1],[1,1],[1,-1],[-1,-1],[-1,1]]
+ for(let i=0;i<6;i++)line(square.map(p=>face(i,...p)),'#b6c6d2',1.3)
+ g.beginPath();g.arc(0,0,s*.76,0,7);g.fillStyle='#e4f2faad';g.fill();g.strokeStyle='#6c99b5';g.stroke()
+ for(let k=0;k<3;k++)line(Array.from({length:121},(_,j)=>{let p=[.76*cos(j*Math.PI/60),.76*sin(j*Math.PI/60)];p.splice(k,0,0);return p}),'#86a9c480')
+ if(stage){
+ const colors=['#14a897','#ec9649','#6593ed','#ad79ce','#e06882','#a1b953'],tiles=[]
+ for(let i=0;i<(stage===2?6:1);i++){
+ if(stage===1)line(square.map(p=>face(i,...p)),orange,2,'#ed8c3715')
+ for(let a=-10;a<10;a++)for(let b=-10;b<10;b++){
+ let pts=[[0,0],[1,0],[1,1],[0,1],[0,0]].map(([x,y])=>sphere(face(i,(a+x)/10,(b+y)/10)))
+ let z=rotate(sphere(face(i,(a+.5)/10,(b+.5)/10)))[2]
+ if(z>0||stage===1)tiles.push({pts,z,i})
+ }}
+ tiles.sort((a,b)=>a.z-b.z).forEach(({pts,z,i})=>line(pts,colors[i]+'88',.65,colors[i]+(z<0?'32':'bf')))
+ for(let i=0;i<(stage===2?6:1);i++)for(let j=0;j<4;j++){
+ let prev
+ for(let n=0;n<=48;n++){let p=sphere(face(i,...square[j].map((x,k)=>x+(square[j+1][k]-x)*n/48)))
+ if(prev&&(stage===1||rotate(p)[2]>0))line([prev,p],ink,1.6);prev=p}
+ if(stage===1)line([origin,face(i,...square[j])],'#677990',1.2)
+ }}
+ if(stage<2){
+ let t=slider.value/1000,edge=k=>[2*k-1,1,1],end=edge(t),hit=sphere(end)
+ line([edge(0),edge(1)],orange,4)
+ line(Array.from({length:101},(_,i)=>sphere(edge(i*t/100))),green,5)
+ line([origin,end],ink,2)
+ mark(end,orange,7,'A');mark(hit,green,7,'B');mark(origin,ink,5,'P')
+ }
+}
+function stop(){cancelAnimationFrame(anim);anim=0;play.textContent='Play'}
+function select(i){stop();stage=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));slider.hidden=play.hidden=i===2
+ document.querySelector('#note').innerHTML=[
+ 'Move <b>A along the straight edge</b>. <strong>B traces a curve</strong> where the line from P to A crosses the sphere.',
+ 'Repeat this for all four edges. The green area on the sphere corresponds to one square face.',
+ 'Each color comes from one cube face. With P at the center, each color covers one sixth of the sphere.'][i];draw()}
+buttons.forEach((b,i)=>b.onclick=()=>select(i))
+play.onclick=()=>{if(anim)return stop();let start=performance.now();function tick(now){slider.value=Math.min(1000,(now-start)/9);draw();if(+slider.value<1000)anim=requestAnimationFrame(tick);else stop()}play.textContent='Pause';if(+slider.value<1000&&+slider.value!==560)start-=slider.value*9;anim=requestAnimationFrame(tick)}
+slider.oninput=()=>{stop();draw()}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw()}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.6,Math.min(2.5,zoom*Math.exp(-e.deltaY*.001)));draw()}
+document.querySelector('#front').onclick=()=>{yaw=pitch=0;zoom=1.4;draw()}
+document.querySelector('#reset').onclick=()=>{yaw=.69;pitch=.34;zoom=1;draw()}
+window.onresize=draw;select(0)
+</script>
