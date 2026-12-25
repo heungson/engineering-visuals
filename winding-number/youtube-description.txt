@@ -12,4 +12,4 @@ How can a computer tell whether a point is inside a solid? Watch a straight cube
 
 Explore more engineering concepts at https://heungson.github.io/engineering-visuals/
 Research: https://igl.ethz.ch/projects/winding-number/
-English narration uses a synthetic voice.
+English captions.

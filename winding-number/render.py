@@ -1,4 +1,4 @@
-import math, wave, subprocess, imageio_ffmpeg, textwrap
+import math, subprocess, imageio_ffmpeg, textwrap
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np
 from math import sin,cos,pi
@@ -9,17 +9,7 @@ titles=['Inside or outside?','Start at the center','A sphere around P','Choose o
 bg='#091929';white='#f3f8fc';gray='#a6bed4';orange='#ff995e';green='#47e2bd';muted='#486681'
 def font(n,b=False):return ImageFont.truetype('C:/Windows/Fonts/segoeui'+('b' if b else '')+'.ttf',n)
 head,small,label,cap,big=font(48,True),font(19,True),font(26,True),font(28),font(65,True)
-audio=bytearray();lengths=[];subs=[]
-def stamp(t):return '00:%02d:%02d,%03d'%(int(t//60),int(t%60),round(t%1*1000))
-for i,line in enumerate(script):
- with wave.open(str(i)+'.wav') as v:
-  assert v.getparams()[:3]==(1,2,22050)
-  raw=v.readframes(v.getnframes())
- n=max(10,math.ceil(len(raw)/44100+1.2));t=sum(lengths);lengths.append(n)
- audio+=bytes(22050)+raw+bytes(n*44100-len(raw)-22050)
- subs.append(f'{i+1}\n{stamp(t+.3)} --> {stamp(t+n-.2)}\n'+textwrap.fill(line,52))
-Path('winding.srt').write_text('\n\n'.join(subs),encoding='utf8')
-with wave.open('voice.wav','wb') as v:v.setparams((1,2,22050,0,'NONE',''));v.writeframes(audio)
+lengths=[10,10,10,10,10,11,11,10,10,10,10,10,10,10,11,10,11,12]
 def ease(x):
  x=min(1,max(0,x));return x*x*(3-2*x)
 def edge(t):
@@ -97,7 +87,7 @@ def frame(i,t):
 if __name__=='__main__':
  print(lengths,sum(lengths),flush=True)
  for i in range(18):frame(i,.68).resize((480,270)).save(f'check{i}.png')
- cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r',str(F),'-i','-','-i','voice.wav','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart','winding.mp4']
+ cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r',str(F),'-i','-','-an','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart','winding.mp4']
  proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
  for i,n in enumerate(lengths):
   print(i,flush=True)
